@@ -1,0 +1,299 @@
+/* Settings.css */
+
+.settings {
+  padding: var(--space-sm) 0 var(--space-lg);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.settings-header {
+  margin-top: var(--space-xs);
+  margin-bottom: var(--space-lg);
+}
+
+/* ── Section groups ── */
+.settings-section {
+  margin-bottom: var(--space-lg);
+}
+
+.settings-section-label {
+  font-family: var(--font-data);
+  font-size: 10px;
+  font-weight: var(--fw-medium);
+  color: var(--color-text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-sm);
+}
+
+/* ── Profile card ── */
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.profile-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-lg);
+  background: var(--color-primary-dim);
+  border: 1px solid var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: var(--fw-black);
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.profile-info { flex: 1; }
+
+.profile-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+.profile-sub {
+  font-size: 12px;
+  color: var(--color-text-3);
+  font-family: var(--font-data);
+}
+
+/* ── Theme grid ── */
+.theme-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-snappy),
+    background var(--dur-fast) var(--ease-snappy),
+    transform var(--dur-fast) var(--ease-snappy);
+  text-align: left;
+  min-height: 56px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-option:hover {
+  background: var(--color-surface-2);
+  border-color: var(--color-text-3);
+}
+
+.theme-option:active { transform: scale(0.99); }
+
+.theme-option.selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary-dim);
+}
+
+.theme-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.theme-option-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.theme-option-label {
+  font-size: 14px;
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+.theme-option-desc {
+  font-size: 11px;
+  color: var(--color-text-3);
+  font-family: var(--font-data);
+}
+
+.theme-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-text-inv);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  animation: scaleIn 0.15s var(--ease-snappy) both;
+}
+
+/* ── Goals list (moved from settings-section context) ── */
+.goals-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.goal-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.goal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.goal-label {
+  font-size: 14px;
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+}
+
+.goal-value-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.goal-number-input {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 3px 8px;
+  font-family: var(--font-data);
+  font-size: 16px;
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  width: 80px;
+  text-align: right;
+  outline: none;
+}
+.goal-number-input:focus { border-color: var(--color-primary); }
+
+.goal-unit {
+  font-family: var(--font-data);
+  font-size: 12px;
+  color: var(--color-text-3);
+}
+
+/* ── Range slider ── */
+.goal-slider-wrap {
+  position: relative;
+}
+
+.goal-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to right,
+    var(--accent) 0%,
+    var(--accent) var(--pct),
+    var(--color-surface-3) var(--pct),
+    var(--color-surface-3) 100%
+  );
+  outline: none;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.goal-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--color-bg), 0 2px 8px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.goal-slider::-webkit-slider-thumb:hover { transform: scale(1.15); }
+.goal-slider:active::-webkit-slider-thumb { transform: scale(1.2); }
+
+.goal-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: none;
+  box-shadow: 0 0 0 3px var(--color-bg);
+  cursor: pointer;
+}
+
+.goal-range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-data);
+  font-size: 10px;
+  color: var(--color-text-3);
+}
+
+/* ── Macro ratio bar ── */
+.macro-ratio-bar {
+  margin-bottom: var(--space-md);
+}
+
+.ratio-label {
+  font-size: 11px;
+  color: var(--color-text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: var(--space-sm);
+}
+
+.ratio-bar {
+  display: flex;
+  height: 32px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  gap: 2px;
+}
+
+.ratio-segment {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ratio-seg-label {
+  font-size: 10px;
+  font-weight: var(--fw-bold);
+  color: rgba(255,255,255,0.85);
+  white-space: nowrap;
+}
+
+/* ── Save button ── */
+.save-btn {
+  width: 100%;
+  font-size: 16px;
+  margin-top: var(--space-sm);
+  transition: all var(--dur-normal) var(--ease-out);
+}
+
+.save-btn.saved {
+  background: var(--color-success);
+  pointer-events: none;
+}

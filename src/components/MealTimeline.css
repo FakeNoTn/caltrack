@@ -1,0 +1,227 @@
+/* MealTimeline.css */
+
+.meal-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: relative;
+  padding-left: var(--space-md);
+}
+
+/* Vertical line */
+.meal-timeline::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 12px;
+  bottom: 12px;
+  width: 1px;
+  background: var(--color-border);
+}
+
+/* ── Entry ── */
+.meal-entry {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color var(--dur-fast) var(--ease-snappy);
+}
+
+.meal-entry.expanded {
+  border-color: var(--color-primary);
+}
+
+/* Timeline dot */
+.timeline-dot {
+  position: absolute;
+  left: calc(-1 * var(--space-md) - 4px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border);
+  border: 2px solid var(--color-bg);
+  z-index: 1;
+  transition: background var(--dur-fast);
+}
+
+.meal-entry.expanded .timeline-dot {
+  background: var(--color-primary);
+}
+
+/* ── Summary row ── */
+.meal-summary {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md);
+  gap: var(--space-sm);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition: background var(--dur-fast);
+}
+
+.meal-summary:hover { background: var(--color-surface-2); }
+.meal-summary:active { background: var(--color-surface-3); }
+
+.meal-summary-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex: 1;
+  min-width: 0;
+}
+
+.meal-icon { font-size: 22px; flex-shrink: 0; }
+
+.meal-info { min-width: 0; }
+
+.meal-type-label {
+  font-size: 14px;
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meal-photo-badge {
+  color: var(--color-text-3);
+  display: flex;
+}
+
+.meal-time {
+  font-size: 11px;
+  color: var(--color-text-3);
+  font-family: var(--font-data);
+}
+
+.meal-summary-right {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.meal-cal {
+  font-family: var(--font-data);
+  font-size: 18px;
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+.meal-cal-unit {
+  font-size: 10px;
+  color: var(--color-text-3);
+  font-family: var(--font-data);
+}
+
+.meal-expand-icon {
+  color: var(--color-text-3);
+  margin-left: 4px;
+}
+
+/* ── Detail ── */
+.meal-detail {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.meal-photo {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.meal-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.meal-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 4px 0;
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.meal-item-row:last-child { border-bottom: none; }
+
+.meal-item-name {
+  font-size: 13px;
+  color: var(--color-text);
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-source-badge {
+  font-size: 9px;
+  font-family: var(--font-data);
+  padding: 1px 5px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.item-source-badge.ai   { background: var(--color-primary-dim); color: var(--color-primary); }
+.item-source-badge.usda { background: rgba(76,175,125,0.1);       color: var(--color-success); }
+
+.meal-item-meta {
+  display: flex;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+.item-grams {
+  font-size: 11px;
+  color: var(--color-text-3);
+  font-family: var(--font-data);
+}
+
+.item-cal {
+  font-size: 11px;
+  color: var(--color-primary);
+  font-family: var(--font-data);
+  font-weight: var(--fw-medium);
+  min-width: 55px;
+  text-align: right;
+}
+
+.meal-detail-macros {
+  display: flex;
+  gap: var(--space-md);
+  font-family: var(--font-data);
+  font-size: 12px;
+  font-weight: var(--fw-medium);
+}
+
+.meal-delete-btn {
+  align-self: flex-start;
+  color: var(--color-danger);
+  border-color: transparent;
+  font-size: 12px;
+  padding: 4px 10px;
+}
+.meal-delete-btn:hover {
+  border-color: var(--color-danger);
+  background: rgba(224, 90, 90, 0.06);
+}

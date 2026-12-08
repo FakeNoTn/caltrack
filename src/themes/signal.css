@@ -1,0 +1,102 @@
+/* ============================================================
+   SIGNAL THEME — Dark Signal
+   Technical, data-dense, confident. Electric amber on charcoal.
+   ============================================================ */
+
+[data-theme="signal"] {
+  /* Color Primitives */
+  --color-bg:          #0A0A0A;
+  --color-surface:     #111111;
+  --color-surface-2:   #1A1A1A;
+  --color-surface-3:   #222222;
+  --color-border:      #2A2A2A;
+  --color-border-soft: #1E1E1E;
+
+  /* Brand */
+  --color-primary:     #F5A623;
+  --color-primary-dim: rgba(245, 166, 35, 0.12);
+  --color-primary-glow: rgba(245, 166, 35, 0.25);
+  --color-secondary:   #2E4057;
+  --color-accent:      #E8C547;
+
+  /* Text */
+  --color-text:        #F0EDE8;
+  --color-text-2:      #9A9590;
+  --color-text-3:      #5A5550;
+  --color-text-inv:    #0A0A0A;
+
+  /* Semantic */
+  --color-success:     #4CAF7D;
+  --color-warning:     #F5A623;
+  --color-danger:      #E05A5A;
+  --color-info:        #5B9BD5;
+
+  /* Macro Colors */
+  --color-protein:     #5B9BD5;
+  --color-carbs:       #F5A623;
+  --color-fat:         #E05A5A;
+  --color-fiber:       #4CAF7D;
+
+  /* Typography */
+  --font-display:      'Syne', sans-serif;
+  --font-body:         'Inter', sans-serif;
+  --font-mono:         'IBM Plex Mono', monospace;
+  --font-data:         'IBM Plex Mono', monospace;
+
+  /* Font weights */
+  --fw-light:   300;
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-bold:    700;
+  --fw-black:   800;
+
+  /* Spacing */
+  --space-xs:   4px;
+  --space-sm:   8px;
+  --space-md:   16px;
+  --space-lg:   24px;
+  --space-xl:   40px;
+  --space-2xl:  64px;
+
+  /* Radius */
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  12px;
+  --radius-xl:  16px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out:    cubic-bezier(0, 0, 0.2, 1);
+  --dur-fast:    120ms;
+  --dur-normal:  200ms;
+  --dur-slow:    350ms;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.5);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.4);
+  --shadow-lg:  0 12px 40px rgba(0,0,0,0.6);
+  --shadow-glow: 0 0 24px rgba(245, 166, 35, 0.2);
+
+  /* Nav */
+  --nav-height: 60px;
+  --nav-bg:     rgba(10, 10, 10, 0.95);
+
+  /* Scrollbar */
+  --scrollbar-thumb: #2A2A2A;
+  --scrollbar-track: transparent;
+
+  /* Copy tone identifiers */
+  --tone: "signal";
+}
+
+/* Signal-specific global overrides */
+[data-theme="signal"] * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+[data-theme="signal"] ::selection {
+  background: var(--color-primary-dim);
+  color: var(--color-primary);
+}

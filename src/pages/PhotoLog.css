@@ -1,0 +1,264 @@
+/* PhotoLog.css */
+
+.photo-log {
+  padding: var(--space-sm) 0 var(--space-lg);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.photo-log-header, .capture-header {
+  margin-top: var(--space-xs);
+  margin-bottom: var(--space-lg);
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: var(--fw-black);
+  color: var(--color-text);
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+
+.page-sub {
+  font-size: 14px;
+  color: var(--color-text-2);
+  line-height: 1.5;
+}
+
+/* ── Upload zone ── */
+.capture-area { margin-bottom: var(--space-xl); }
+
+.upload-zone {
+  background: var(--color-surface);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-normal) var(--ease-snappy),
+    background var(--dur-normal) var(--ease-snappy);
+}
+
+.upload-zone:hover, .upload-zone:active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-dim);
+}
+
+.upload-zone:active { transform: scale(0.99); }
+
+.upload-icon { color: var(--color-text-3); }
+.upload-zone:hover .upload-icon { color: var(--color-primary); }
+
+.upload-text {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+.upload-sub {
+  font-size: 12px;
+  color: var(--color-text-3);
+}
+
+/* ── Preview ── */
+.preview-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.preview-image {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+.preview-actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.preview-actions .btn { flex: 1; }
+
+/* ── Analyzing ── */
+.analysis-state {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.analysis-image-wrap {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.analysis-image {
+  width: 100%;
+  max-height: 50vh;
+  object-fit: cover;
+  filter: brightness(0.7);
+}
+
+.analysis-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+  box-shadow: 0 0 12px var(--color-primary);
+  animation: scanDown 1.5s ease-in-out infinite;
+}
+
+@keyframes scanDown {
+  0%   { top: 0%; }
+  100% { top: 100%; }
+}
+
+.analysis-text-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.analysis-status {
+  font-size: 14px;
+  color: var(--color-text-2);
+}
+
+/* ── Error ── */
+.error-state {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.error-image {
+  width: 100%;
+  max-height: 40vh;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  opacity: 0.5;
+}
+
+.error-box {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  background: var(--color-surface);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+}
+
+.error-msg {
+  font-size: 14px;
+  color: var(--color-text-2);
+  line-height: 1.5;
+}
+
+.error-actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.error-actions .btn { flex: 1; }
+
+/* ── Logging ── */
+.logging-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-2xl);
+}
+
+/* ── Tips ── */
+.photo-tips {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+
+.tips-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: var(--fw-bold);
+  color: var(--color-text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-md);
+}
+
+.tips-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.tips-list li {
+  font-size: 13px;
+  color: var(--color-text-2);
+  padding-left: var(--space-md);
+  position: relative;
+}
+
+.tips-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+}
+
+.capture-actions {
+  display: flex;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.btn-capture-action {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  background: var(--color-primary);
+  color: var(--color-bg);
+  padding: var(--space-lg);
+  border-radius: var(--radius-xl);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: var(--fw-bold);
+  transition: transform var(--dur-normal) var(--ease-snappy);
+}
+
+.btn-capture-action:active {
+  transform: scale(0.96);
+}
+
+.btn-capture-action.secondary {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}

@@ -1,0 +1,223 @@
+/* History.css */
+
+.history {
+  padding: var(--space-sm) 0 var(--space-xl);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.history-header {
+  margin-top: var(--space-xs);
+  margin-bottom: var(--space-lg);
+}
+
+/* ── Summary stats ── */
+.history-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.hstat-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md) var(--space-xs);
+  text-align: center;
+}
+
+.hstat-val {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: var(--fw-black);
+  color: var(--color-primary);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.hstat-label {
+  font-size: 10px;
+  color: var(--color-text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: var(--font-body);
+}
+
+/* ── Real 7-Day Month Calendar ── */
+.calendar-card {
+  padding: var(--space-md) var(--space-sm);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
+}
+
+@media (max-width: 480px) {
+  .calendar-card {
+    padding: var(--space-sm) 6px;
+  }
+}
+
+.calendar-month-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+}
+
+.calendar-month-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+.weekday-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  margin-bottom: 4px;
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.weekday-label {
+  font-family: var(--font-data);
+  font-size: 10px;
+  font-weight: var(--fw-bold);
+  color: var(--color-text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding: 2px 0;
+}
+
+.calendar-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.cal-day-cell {
+  min-height: 0 !important;
+  min-width: 0 !important;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-primary) calc(var(--intensity) * 70%), var(--color-surface-2));
+  border: 1px solid var(--color-border-soft);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform var(--dur-fast) var(--ease-snappy), border-color var(--dur-fast) var(--ease-snappy);
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.cal-day-cell:hover {
+  border-color: var(--color-primary);
+  transform: scale(1.08);
+  z-index: 2;
+}
+
+.cal-day-cell.other-month {
+  opacity: 0.3;
+}
+
+.cal-day-cell.today {
+  border-color: var(--color-primary);
+  font-weight: bold;
+}
+
+.cal-day-cell.selected {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary);
+  background: var(--color-primary-dim);
+}
+
+.cal-day-num {
+  font-family: var(--font-data);
+  font-size: 11px;
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+  line-height: 1;
+}
+
+.cal-day-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  margin-top: 2px;
+}
+
+/* ── Day detail macros ── */
+.day-macros {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  text-align: center;
+}
+
+.day-macro-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.day-macro-val {
+  font-family: var(--font-data);
+  font-size: 18px;
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.day-macro-label {
+  font-size: 10px;
+  color: var(--color-text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: var(--font-body);
+}
+
+.section {
+  margin-bottom: var(--space-xl);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+.section-sub {
+  font-family: var(--font-data);
+  font-size: 11px;
+  color: var(--color-text-3);
+}
+
+.chart-card { overflow: hidden; }

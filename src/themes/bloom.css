@@ -1,0 +1,102 @@
+/* ============================================================
+   BLOOM THEME — Warm Bloom
+   Editorial, warm, intentional. Fraunces serif on warm cream.
+   Think Kinfolk meets health tracker — not pink-and-hearts.
+   ============================================================ */
+
+[data-theme="bloom"] {
+  /* Color Primitives */
+  --color-bg:          #FDF6EE;
+  --color-surface:     #FFFFFF;
+  --color-surface-2:   #F7EFE6;
+  --color-surface-3:   #F0E6DA;
+  --color-border:      #EAD9CC;
+  --color-border-soft: #F4EBE2;
+
+  /* Brand */
+  --color-primary:     #C97B6B;
+  --color-primary-dim: rgba(201, 123, 107, 0.1);
+  --color-primary-glow: rgba(201, 123, 107, 0.2);
+  --color-secondary:   #8BAF93;
+  --color-accent:      #D4AF6B;
+
+  /* Text */
+  --color-text:        #2C1F17;
+  --color-text-2:      #7A6258;
+  --color-text-3:      #A89080;
+  --color-text-inv:    #FDF6EE;
+
+  /* Semantic */
+  --color-success:     #8BAF93;
+  --color-warning:     #D4AF6B;
+  --color-danger:      #C97B6B;
+  --color-info:        #7A9BC2;
+
+  /* Macro Colors */
+  --color-protein:     #7A9BC2;
+  --color-carbs:       #D4AF6B;
+  --color-fat:         #C97B6B;
+  --color-fiber:       #8BAF93;
+
+  /* Typography */
+  --font-display:      'Fraunces', serif;
+  --font-body:         'DM Sans', sans-serif;
+  --font-mono:         'DM Mono', monospace;
+  --font-data:         'DM Mono', monospace;
+
+  /* Font weights */
+  --fw-light:   300;
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-bold:    700;
+  --fw-black:   900;
+
+  /* Spacing */
+  --space-xs:   4px;
+  --space-sm:   8px;
+  --space-md:   16px;
+  --space-lg:   24px;
+  --space-xl:   40px;
+  --space-2xl:  64px;
+
+  /* Radius */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  18px;
+  --radius-xl:  24px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-snappy: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out:    cubic-bezier(0, 0, 0.2, 1);
+  --dur-fast:    200ms;
+  --dur-normal:  300ms;
+  --dur-slow:    500ms;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 4px rgba(44, 31, 23, 0.06);
+  --shadow-md:  0 4px 20px rgba(44, 31, 23, 0.08);
+  --shadow-lg:  0 12px 40px rgba(44, 31, 23, 0.12);
+  --shadow-glow: 0 0 24px rgba(201, 123, 107, 0.18);
+
+  /* Nav */
+  --nav-height: 64px;
+  --nav-bg:     rgba(253, 246, 238, 0.95);
+
+  /* Scrollbar */
+  --scrollbar-thumb: #EAD9CC;
+  --scrollbar-track: transparent;
+
+  /* Copy tone identifier */
+  --tone: "bloom";
+}
+
+[data-theme="bloom"] * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+[data-theme="bloom"] ::selection {
+  background: var(--color-primary-dim);
+  color: var(--color-primary);
+}
